@@ -1,0 +1,10 @@
+{
+  "watch": ["src"],
+  "ext": "ts",
+  "exec": "pnpm run build && node dist/index.js",
+  "delay": 500,
+  "watchOptions": {
+    "usePolling": true,
+    "interval": 300
+  }
+}

@@ -1,0 +1,6 @@
+pnpm run lint
+
+if ! pnpm install --frozen-lockfile > /dev/null 2>&1; then
+  echo "pnpm-lock.yaml outdated please run pnpm install and commit the changes"
+  exit 1
+fi
