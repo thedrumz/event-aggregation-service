@@ -9,11 +9,15 @@ export interface EventSource {
   metadata?: Record<string, unknown>;
 }
 
-export function createEventSource(params: {
+export interface EventSourceCreateParams {
   provider: string;
   externalId: string;
   metadata?: Record<string, unknown>;
-}): EventSource {
+}
+
+export function createEventSource(
+  params: EventSourceCreateParams
+): EventSource {
   const { provider, externalId, metadata } = params;
 
   assertValidProvider(provider);

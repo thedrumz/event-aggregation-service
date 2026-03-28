@@ -7,10 +7,14 @@ export interface PriceRange {
   max: Nullable<number>;
 }
 
-export function createPriceRange(
-  min: Nullable<number>,
-  max: Nullable<number>
-): PriceRange {
+export interface PriceRangeCreateParams {
+  min: Nullable<number>;
+  max: Nullable<number>;
+}
+
+export function createPriceRange(params: PriceRangeCreateParams): PriceRange {
+  const { min, max } = params;
+
   assertValidMinPrice(min);
   assertValidMaxPrice(max);
   assertValidPriceRange(min, max);

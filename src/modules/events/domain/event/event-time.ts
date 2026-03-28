@@ -8,10 +8,14 @@ export interface EventTime {
   endAt: Nullable<Date>;
 }
 
-export function createEventTime(
-  startAt: Date,
-  endAt: Nullable<Date>
-): EventTime {
+export interface EventTimeCreateParams {
+  startAt: Date;
+  endAt: Nullable<Date>;
+}
+
+export function createEventTime(params: EventTimeCreateParams): EventTime {
+  const { startAt, endAt } = params;
+
   assertValidStartAt(startAt);
   assertValidEndAt(endAt);
   assertValidTimeRange(startAt, endAt);
