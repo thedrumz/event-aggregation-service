@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-import { server } from './api/server.js';
+import { server } from './apps/api/server.js';
 
 server.start();
 
