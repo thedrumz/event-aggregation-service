@@ -1,6 +1,10 @@
 import { EventProvider } from './event-provider.js';
 import { ExternalEvent } from './external-event.js';
 
+export interface EventsAggregator {
+  getEvents: () => Promise<ExternalEvent[]>;
+}
+
 export function eventsAggregatorBuilder(providers: EventProvider[]) {
   return {
     async getEvents(): Promise<ExternalEvent[]> {

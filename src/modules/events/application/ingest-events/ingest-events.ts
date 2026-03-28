@@ -1,0 +1,34 @@
+import { Event } from '@modules/events/domain/event/event.js';
+import { UseCase } from '@modules/shared/application/use-case.js';
+import { EventRepository } from '@modules/events/domain/event-repository.js';
+import { EventsAggregator } from './events-aggregator.js';
+import { EventMapper } from './event-mapper.js';
+
+export type IngestEventsUseCase = UseCase<void, void>;
+
+export function ingestEventsBuilder({
+  aggregator,
+  mapper,
+  repository
+}: {
+  aggregator: EventsAggregator;
+  mapper: EventMapper;
+  repository: EventRepository;
+}): IngestEventsUseCase {
+  return async function ingestEventsUseCase(): Promise<void> {
+    const externalEvents = await aggregator.getEvents();
+
+    const events: Event[] = [];
+
+    externalEvents.forEach((externalEvent) => {
+      try {
+        events.push(mapper.fromDTO(externalEvent));
+      } catch {
+        // TODO: log skipped event with context (e.g., externalEvent and error)
+        // skip invalid event
+      }
+    });
+
+    await repository.save(events);
+  };
+}
