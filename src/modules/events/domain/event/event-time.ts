@@ -1,0 +1,41 @@
+import { FieldValidationError } from '@modules/shared/domain/field-validation-error.js';
+import { Nullable } from '@shared/nullable.js';
+import { isNil } from '@shared/type-checkers.js';
+import { isBefore, isDate } from '@shared/date.js';
+
+export interface EventTime {
+  startAt: Date;
+  endAt: Nullable<Date>;
+}
+
+export function createEventTime(
+  startAt: Date,
+  endAt: Nullable<Date>
+): EventTime {
+  assertValidStartAt(startAt);
+  assertValidEndAt(endAt);
+  assertValidTimeRange(startAt, endAt);
+
+  return {
+    startAt,
+    endAt
+  };
+}
+
+function assertValidStartAt(startAt: Date): void {
+  if (!isDate(startAt)) {
+    throw new FieldValidationError('Start at is not a valid date');
+  }
+}
+
+function assertValidEndAt(endAt: Nullable<Date>): void {
+  if (!isNil(endAt) && !isDate(endAt)) {
+    throw new FieldValidationError('End at is not a valid date');
+  }
+}
+
+function assertValidTimeRange(startAt: Date, endAt: Nullable<Date>): void {
+  if (!isNil(endAt) && isBefore(endAt, startAt)) {
+    throw new FieldValidationError('End at must be after start at');
+  }
+}
