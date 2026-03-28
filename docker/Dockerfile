@@ -10,9 +10,10 @@ COPY package.json pnpm-lock.yaml ./
 
 RUN pnpm install --frozen-lockfile
 
-COPY tsconfig.json tsconfig.build.json tsconfig.eslint.json tsconfig.jest.json ./
-COPY eslint.config.js jest.config.cjs nodemon.json ./
+COPY tsconfig.base.json tsconfig.json tsconfig.build.json tsconfig.jest.json ./
+COPY babel.config.cjs eslint.config.js jest.config.cjs nodemon.json ./
 COPY src ./src
+COPY tests ./tests
 
 RUN pnpm run build
 
