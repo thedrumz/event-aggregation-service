@@ -10,6 +10,7 @@ COPY package.json pnpm-lock.yaml ./
 
 RUN pnpm install --frozen-lockfile
 
+COPY .env.default ./.env
 COPY tsconfig.base.json tsconfig.json tsconfig.build.json tsconfig.jest.json ./
 COPY babel.config.cjs eslint.config.js jest.config.cjs nodemon.json ./
 COPY src ./src

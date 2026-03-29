@@ -5,6 +5,7 @@ coverage
 .husky
 .env
 .env.*
+!.env.default
 *.log
 .DS_Store
 *.md
