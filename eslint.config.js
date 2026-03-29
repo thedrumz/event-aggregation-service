@@ -4,7 +4,9 @@ import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import jestPlugin from 'eslint-plugin-jest';
 
 export default tseslint.config(
-  { ignores: ['dist/', 'node_modules/', 'coverage/'] },
+  {
+    ignores: ['dist/', 'node_modules/', 'coverage/']
+  },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -15,7 +17,7 @@ export default tseslint.config(
     }
   },
   {
-    files: ['tests/**/*.test.ts'],
+    files: ['tests/**/*.test.ts', 'tests/**/*.integration.ts'],
     ...jestPlugin.configs['flat/recommended']
   },
   eslintConfigPrettier

@@ -9,6 +9,7 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "paths": {
+      "@config/*": ["src/config/*"],
       "@shared/*": ["src/shared/*"],
       "@api/*": ["src/apps/api/*"],
       "@modules/*": ["src/modules/*"],

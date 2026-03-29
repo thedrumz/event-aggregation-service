@@ -1,4 +1,4 @@
-import type { Nullable } from '@shared/nullable.js';
+import type { Nullable } from '@shared/utils/nullable.js';
 
 export interface ApiResponse<T> {
   data: Nullable<T>;

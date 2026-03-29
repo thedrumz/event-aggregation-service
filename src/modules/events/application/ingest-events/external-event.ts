@@ -1,4 +1,4 @@
-import { Nullable } from '@shared/nullable.js';
+import { Nullable } from '@shared/utils/nullable.js';
 
 export interface ExternalEvent {
   externalId: string;

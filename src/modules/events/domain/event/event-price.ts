@@ -1,6 +1,6 @@
-import { Nullable } from '@shared/nullable.js';
+import { Nullable } from '@shared/utils/nullable.js';
 import { FieldValidationError } from '@modules/shared/domain/field-validation-error.js';
-import { isNil } from '@shared/type-checkers.js';
+import { isNil } from '@shared/utils/type-checkers.js';
 
 export interface PriceRange {
   min: Nullable<number>;

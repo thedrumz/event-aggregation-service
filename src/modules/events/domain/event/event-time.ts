@@ -1,7 +1,7 @@
 import { FieldValidationError } from '@modules/shared/domain/field-validation-error.js';
-import { Nullable } from '@shared/nullable.js';
-import { isNil } from '@shared/type-checkers.js';
-import { isBefore, isDate } from '@shared/date.js';
+import { Nullable } from '@shared/utils/nullable.js';
+import { isNil } from '@shared/utils/type-checkers.js';
+import { isBefore, isDate } from '@shared/utils/date.js';
 
 export interface EventTime {
   startAt: Date;

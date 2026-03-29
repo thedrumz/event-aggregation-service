@@ -1,6 +1,6 @@
 import { StatusCodes } from 'http-status-codes';
 
-import { isNil } from '@shared/type-checkers.js';
+import { isNil } from '@shared/utils/type-checkers.js';
 
 export interface HttpError {
   code: string;

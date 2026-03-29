@@ -1,7 +1,7 @@
 import { FieldValidationError } from '@modules/shared/domain/field-validation-error.js';
 import { Branded } from '@modules/shared/domain/branded-type.js';
 
-type ExternalId = Branded<string, 'ExternalId'>;
+export type ExternalId = Branded<string, 'ExternalId'>;
 
 export interface EventSource {
   provider: string;
