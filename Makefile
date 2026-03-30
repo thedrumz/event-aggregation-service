@@ -1,4 +1,4 @@
-.PHONY: env build run lint unit-test integration-test db-reset
+.PHONY: env build run lint unit-test integration-test e2e-test db-reset
 
 COMPOSE=docker compose --project-directory . -f docker/docker-compose.yml
 DOCKER_RUN=$(COMPOSE) run --rm --no-deps -e FORCE_COLOR=1 app
@@ -20,6 +20,9 @@ unit-test: env
 
 integration-test: env
 	$(COMPOSE) run --rm -e FORCE_COLOR=1 app pnpm run test:integration
+
+e2e-test: env
+	$(COMPOSE) run --rm -e FORCE_COLOR=1 app pnpm run test:e2e
 
 db-reset: env
 	$(COMPOSE) down -v

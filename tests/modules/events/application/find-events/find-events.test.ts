@@ -10,7 +10,7 @@ import { eventMother } from '../../domain/event/event-mother.js';
 
 describe('findEvents', () => {
   let findEvents: FindEventsUseCase;
-  let repository: MockProxy<EventRepository>;
+  let eventRepository: MockProxy<EventRepository>;
 
   const searchParams = {
     startsAt: new Date('2024-01-01'),
@@ -29,11 +29,13 @@ describe('findEvents', () => {
   ];
 
   beforeEach(() => {
-    repository = mock<EventRepository>();
+    eventRepository = mock<EventRepository>();
 
-    when(repository.findAll).calledWith(searchParams).mockResolvedValue(events);
+    when(eventRepository.findAll)
+      .calledWith(searchParams)
+      .mockResolvedValue(events);
 
-    findEvents = findEventsBuilder({ repository });
+    findEvents = findEventsBuilder({ eventRepository });
   });
 
   it('should throw FieldValidationError when provided invalid input', async () => {

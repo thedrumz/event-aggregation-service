@@ -33,6 +33,13 @@ module.exports = {
       testMatch: ['**/*.integration.ts'],
       testTimeout: 30_000,
       collectCoverageFrom: []
+    },
+    {
+      displayName: 'e2e',
+      ...shared,
+      testMatch: ['**/*.e2e.test.ts'],
+      testTimeout: 30_000,
+      collectCoverageFrom: []
     }
   ]
 };

@@ -17,6 +17,7 @@
     "format:write": "prettier --write .",
     "test:unit": "jest --selectProjects unit",
     "test:integration": "jest --selectProjects integration --runInBand",
+    "test:e2e": "jest --selectProjects e2e --runInBand",
     "prepare": "husky"
   },
   "keywords": [],
@@ -33,6 +34,7 @@
     "@types/jest": "^30.0.0",
     "@types/morgan": "^1.9.10",
     "@types/pg": "^8.20.0",
+    "@types/supertest": "^7.2.0",
     "babel-jest": "^30.3.0",
     "eslint": "^10.0.2",
     "eslint-config-prettier": "^10.1.8",
@@ -44,6 +46,7 @@
     "lint-staged": "^16.3.2",
     "nodemon": "^3.1.9",
     "prettier": "^3.8.1",
+    "supertest": "^7.2.2",
     "ts-jest": "^29.4.6",
     "tsc-alias": "^1.8.16",
     "typescript": "^5.9.3",

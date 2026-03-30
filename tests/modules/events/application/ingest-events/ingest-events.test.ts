@@ -16,7 +16,7 @@ import { when } from 'jest-when';
 describe('ingestEvents', () => {
   let aggregator: MockProxy<EventsAggregator>;
   let mapper: EventMapper;
-  let repository: MockProxy<EventRepository>;
+  let eventRepository: MockProxy<EventRepository>;
   let ingestEvents: IngestEventsUseCase;
 
   beforeEach(() => {
@@ -25,12 +25,12 @@ describe('ingestEvents', () => {
     });
 
     aggregator = mock<EventsAggregator>();
-    repository = mock<EventRepository>();
+    eventRepository = mock<EventRepository>();
 
     ingestEvents = ingestEventsBuilder({
       aggregator,
       mapper,
-      repository
+      eventRepository
     });
   });
 
@@ -44,8 +44,8 @@ describe('ingestEvents', () => {
     await ingestEvents();
 
     expect(aggregator.getEvents).toHaveBeenCalled();
-    expect(repository.save).toHaveBeenCalledTimes(1);
-    expect(repository.save).toHaveBeenCalledWith([
+    expect(eventRepository.save).toHaveBeenCalledTimes(1);
+    expect(eventRepository.save).toHaveBeenCalledWith([
       expect.objectContaining({ source: { externalId: '1', provider: 'p1' } }),
       expect.objectContaining({ source: { externalId: '2', provider: 'p1' } })
     ]);
@@ -62,8 +62,8 @@ describe('ingestEvents', () => {
     await ingestEvents();
 
     expect(aggregator.getEvents).toHaveBeenCalled();
-    expect(repository.save).toHaveBeenCalledTimes(1);
-    expect(repository.save).toHaveBeenCalledWith([
+    expect(eventRepository.save).toHaveBeenCalledTimes(1);
+    expect(eventRepository.save).toHaveBeenCalledWith([
       expect.objectContaining({ source: { externalId: '1', provider: 'p1' } }),
       expect.objectContaining({ source: { externalId: '3', provider: 'p1' } })
     ]);

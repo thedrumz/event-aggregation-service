@@ -17,7 +17,11 @@ export default tseslint.config(
     }
   },
   {
-    files: ['tests/**/*.test.ts', 'tests/**/*.integration.ts'],
+    files: [
+      'tests/**/*.test.ts',
+      'tests/**/*.integration.ts',
+      'tests/**/*.e2e.test.ts'
+    ],
     ...jestPlugin.configs['flat/recommended']
   },
   eslintConfigPrettier

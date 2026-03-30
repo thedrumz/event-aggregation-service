@@ -1,18 +1,13 @@
 import { NextFunction, Response } from 'express';
-import { z } from 'zod';
 import { TypedRequestQuery } from '@custom-types/express/index.js';
 import { BadRequest } from '@api/error/http-error.js';
 import { FindEventsUseCase } from '@modules/events/application/find-events/find-events.js';
 import { FieldValidationError } from '@modules/shared/domain/field-validation-error.js';
 import { toDTO } from './dto.js';
 import { success } from '@api/response/api-response.js';
+import { getEventsRequestSchema } from './get-events.schema.js';
 
-export const getEventsQuerySchema = z.object({
-  starts_at: z.coerce.date().optional(),
-  ends_at: z.coerce.date().optional()
-});
-
-type GetEventsRequest = TypedRequestQuery<typeof getEventsQuerySchema>;
+type GetEventsRequest = TypedRequestQuery<typeof getEventsRequestSchema>;
 
 export function getEventsControllerBuilder({
   findEvents
