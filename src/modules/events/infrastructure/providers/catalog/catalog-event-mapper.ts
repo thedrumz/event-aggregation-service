@@ -52,7 +52,16 @@ function toArray<T>(value: T | T[] | undefined): T[] {
 
 function mapBasePlanToEvents(basePlan: CatalogBasePlanDTO): ExternalEvent[] {
   if (!isSellModeOnline(basePlan)) {
-    // TODO: Log not sell mode online plans
+    console.warn(
+      'Catalog event mapper: Skipping base plan (sell_mode != online)',
+      {
+        provider: PROVIDER_NAME,
+        basePlanId: basePlan.base_plan_id,
+        title: basePlan.title,
+        sellMode: basePlan.sell_mode
+      }
+    );
+
     return [];
   }
 
@@ -80,7 +89,7 @@ function mapPlanToExternalEvent(
   const priceRange = buildPriceRange(prices);
 
   return {
-    externalId: plan.plan_id,
+    externalId: `${basePlan.base_plan_id}_${plan.plan_id}`,
     provider: PROVIDER_NAME,
     title: basePlan.title,
     startAt: new Date(plan.plan_start_date),

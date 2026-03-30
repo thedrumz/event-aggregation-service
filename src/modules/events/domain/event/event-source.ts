@@ -6,27 +6,24 @@ export type ExternalId = Branded<string, 'ExternalId'>;
 export interface EventSource {
   provider: string;
   externalId: ExternalId;
-  metadata?: Record<string, unknown>;
 }
 
 export interface EventSourceCreateParams {
   provider: string;
   externalId: string;
-  metadata?: Record<string, unknown>;
 }
 
 export function createEventSource(
   params: EventSourceCreateParams
 ): EventSource {
-  const { provider, externalId, metadata } = params;
+  const { provider, externalId } = params;
 
   assertValidProvider(provider);
   assertValidExternalId(externalId);
 
   return {
     provider,
-    externalId: externalId as ExternalId,
-    metadata
+    externalId: externalId as ExternalId
   };
 }
 

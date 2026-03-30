@@ -36,20 +36,7 @@ describe('createEventSource', () => {
 
     expect(result).toEqual({
       provider: 'catalog',
-      externalId: '12345',
-      metadata: undefined
+      externalId: '12345'
     });
-  });
-
-  it('should include metadata if provided', () => {
-    const metadata = { foo: 'bar' };
-
-    const result = createEventSource({
-      provider: 'catalog',
-      externalId: '12345',
-      metadata
-    });
-
-    expect(result.metadata).toEqual(metadata);
   });
 });

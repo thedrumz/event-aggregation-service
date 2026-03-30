@@ -23,7 +23,7 @@ export function catalogEventsProviderBuilder(config: CatalogConfig): EventProvid
       attributeNamePrefix: ''
     });
 
-    return parser.parse(xml) as CatalogEventDTO;
+    return parser.parse(xml);
   }
 
   return {

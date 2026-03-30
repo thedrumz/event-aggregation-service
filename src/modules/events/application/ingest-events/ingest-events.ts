@@ -23,9 +23,12 @@ export function ingestEventsBuilder({
     externalEvents.forEach((externalEvent) => {
       try {
         events.push(mapper.fromDTO(externalEvent));
-      } catch {
-        // TODO: log skipped event with context (e.g., externalEvent and error)
-        // skip invalid event
+      } catch (error: unknown) {
+        console.error(
+          'Event skipped on mapping: ',
+          JSON.stringify(externalEvent, null, 2),
+          error instanceof Error ? error.message : String(error)
+        );
       }
     });
 

@@ -8,15 +8,26 @@ export interface EventsAggregator {
 export function eventsAggregatorBuilder(providers: EventProvider[]) {
   return {
     async getEvents(): Promise<ExternalEvent[]> {
-      const results = await Promise.all(
-        providers.map(async (provider) => {
-          const events = await provider.fetchEvents();
-
-          return events;
-        })
+      const results = await Promise.allSettled(
+        providers.map((provider) => provider.fetchEvents())
       );
 
-      return results.flat();
+      const events: ExternalEvent[] = [];
+
+      results.forEach((result) => {
+        if (result.status === 'fulfilled') {
+          events.push(...result.value);
+        } else {
+          console.error(
+            'Events aggregator: Event provider failed while fetching events',
+            {
+              error: result.reason?.message ?? result.reason
+            }
+          );
+        }
+      });
+
+      return events;
     }
   };
 }

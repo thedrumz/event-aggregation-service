@@ -13,7 +13,12 @@ const envSchema = z.object({
     .optional()
     .transform((v) => v === 'true' || v === '1'),
 
-  CATALOG_API_URL: z.string().min(1)
+  CATALOG_API_URL: z.string().min(1),
+
+  INGEST_EVENTS_JOB_INTERVAL_MS: z.preprocess(
+    (val) => (val === '' || val === undefined ? 10_000 : Number(val)),
+    z.number().int().positive()
+  )
 });
 
 export const env = envSchema.parse({
@@ -26,5 +31,7 @@ export const env = envSchema.parse({
   DB_PASSWORD: process.env.DB_PASSWORD,
   DB_SSL: process.env.DB_SSL,
 
-  CATALOG_API_URL: process.env.CATALOG_API_URL
+  CATALOG_API_URL: process.env.CATALOG_API_URL,
+
+  INGEST_EVENTS_JOB_INTERVAL_MS: process.env.INGEST_EVENTS_JOB_INTERVAL_MS
 });

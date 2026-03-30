@@ -45,8 +45,8 @@ describe('catalog event mapper', () => {
       const result = fromDTO(dto);
 
       expect(result).toHaveLength(2);
-      expect(result[0].externalId).toBe('p1');
-      expect(result[1].externalId).toBe('p2');
+      expect(result[0].externalId).toBe('1_p1');
+      expect(result[1].externalId).toBe('1_p2');
     });
 
     it('filters out base plans with sell_mode different from online', () => {
@@ -178,7 +178,7 @@ describe('catalog event mapper', () => {
       const result = fromDTO(dto);
 
       expect(result).toHaveLength(1);
-      expect(result[0].externalId).toBe('p1');
+      expect(result[0].externalId).toBe('1_p1');
     });
 
     it('ignores invalid plans (missing required fields)', () => {
@@ -221,7 +221,7 @@ describe('catalog event mapper', () => {
       const result = fromDTO(dto);
 
       expect(result).toHaveLength(1);
-      expect(result[0].externalId).toBe('valid');
+      expect(result[0].externalId).toBe('1_valid');
     });
   });
 });

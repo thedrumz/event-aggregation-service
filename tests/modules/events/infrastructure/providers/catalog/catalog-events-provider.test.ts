@@ -42,7 +42,7 @@ describe('catalogEventsProvider', () => {
     const result = await provider.fetchEvents();
 
     expect(result).toHaveLength(1);
-    expect(result[0].externalId).toBe('p1');
+    expect(result[0].externalId).toBe('1_p1');
     expect(result[0].title).toBe('Test Event');
     expect(result[0].price).toEqual({
       min: 20,
@@ -98,7 +98,7 @@ describe('catalogEventsProvider', () => {
     const result = await provider.fetchEvents();
 
     expect(result).toHaveLength(2);
-    expect(result.map((e) => e.externalId)).toEqual(['p1', 'p2']);
+    expect(result.map((e) => e.externalId)).toEqual(['1_p1', '1_p2']);
   });
 
   it('filters out events with sell_mode different from online', async () => {
