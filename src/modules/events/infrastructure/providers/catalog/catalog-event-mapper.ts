@@ -1,7 +1,8 @@
 import { ExternalEvent } from '@modules/events/application/ingest-events/external-event.js';
 import { isNil } from '@shared/utils/type-checkers.js';
-import { PROVIDER_NAME } from './catalog-events-provider.js';
 import { Nullable } from '@shared/utils/nullable.js';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
+import { PROVIDER_NAME } from './catalog-events-provider.js';
 
 export interface CatalogEventDTO {
   planList: {
@@ -36,10 +37,10 @@ export interface CatalogZoneDTO {
   numbered: string;
 }
 
-export function fromDTO(dto: CatalogEventDTO): ExternalEvent[] {
+export function fromDTO(dto: CatalogEventDTO, logger: Logger): ExternalEvent[] {
   const basePlans = toArray(dto.planList?.output?.base_plan);
 
-  return basePlans.flatMap(mapBasePlanToEvents);
+  return basePlans.flatMap((basePlan) => mapBasePlanToEvents(basePlan, logger));
 }
 
 function toArray<T>(value: T | T[] | undefined): T[] {
@@ -50,9 +51,12 @@ function toArray<T>(value: T | T[] | undefined): T[] {
   return Array.isArray(value) ? value : [value];
 }
 
-function mapBasePlanToEvents(basePlan: CatalogBasePlanDTO): ExternalEvent[] {
+function mapBasePlanToEvents(
+  basePlan: CatalogBasePlanDTO,
+  logger: Logger
+): ExternalEvent[] {
   if (!isSellModeOnline(basePlan)) {
-    console.warn(
+    logger.warn(
       'Catalog event mapper: Skipping base plan (sell_mode != online)',
       {
         provider: PROVIDER_NAME,

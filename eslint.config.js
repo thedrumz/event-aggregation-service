@@ -20,7 +20,7 @@ export default tseslint.config(
     files: [
       'tests/**/*.test.ts',
       'tests/**/*.integration.ts',
-      'tests/**/*.e2e.test.ts'
+      'tests/**/*.e2e.ts'
     ],
     ...jestPlugin.configs['flat/recommended']
   },

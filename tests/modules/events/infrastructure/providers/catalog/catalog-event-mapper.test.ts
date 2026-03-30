@@ -1,9 +1,17 @@
+import { mock } from 'jest-mock-extended';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
 import {
   fromDTO,
   CatalogEventDTO
 } from '@modules/events/infrastructure/providers/catalog/catalog-event-mapper.js';
 
 describe('catalog event mapper', () => {
+  let logger: Logger;
+
+  beforeEach(() => {
+    logger = mock<Logger>();
+  });
+
   describe('fromDTO', () => {
     it('creates one event per plan', () => {
       const dto: CatalogEventDTO = {
@@ -42,7 +50,7 @@ describe('catalog event mapper', () => {
         }
       };
 
-      const result = fromDTO(dto);
+      const result = fromDTO(dto, logger);
 
       expect(result).toHaveLength(2);
       expect(result[0].externalId).toBe('1_p1');
@@ -73,7 +81,7 @@ describe('catalog event mapper', () => {
         }
       };
 
-      const result = fromDTO(dto);
+      const result = fromDTO(dto, logger);
 
       expect(result).toHaveLength(0);
     });
@@ -111,7 +119,7 @@ describe('catalog event mapper', () => {
         }
       };
 
-      const result = fromDTO(dto);
+      const result = fromDTO(dto, logger);
 
       expect(result[0].price).toEqual({
         min: 10,
@@ -143,7 +151,7 @@ describe('catalog event mapper', () => {
         }
       };
 
-      const result = fromDTO(dto);
+      const result = fromDTO(dto, logger);
 
       expect(result[0].price).toEqual({
         min: null,
@@ -175,7 +183,7 @@ describe('catalog event mapper', () => {
         }
       };
 
-      const result = fromDTO(dto);
+      const result = fromDTO(dto, logger);
 
       expect(result).toHaveLength(1);
       expect(result[0].externalId).toBe('1_p1');
@@ -218,7 +226,7 @@ describe('catalog event mapper', () => {
         }
       };
 
-      const result = fromDTO(dto);
+      const result = fromDTO(dto, logger);
 
       expect(result).toHaveLength(1);
       expect(result[0].externalId).toBe('1_valid');

@@ -37,7 +37,7 @@ module.exports = {
     {
       displayName: 'e2e',
       ...shared,
-      testMatch: ['**/*.e2e.test.ts'],
+      testMatch: ['**/*.e2e.ts'],
       testTimeout: 30_000,
       collectCoverageFrom: []
     }

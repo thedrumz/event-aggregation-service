@@ -1,8 +1,16 @@
 import { eventsAggregatorBuilder } from '@modules/events/application/ingest-events/events-aggregator.js';
 import { EventProvider } from '@modules/events/application/ingest-events/event-provider.js';
 import { externalEventMother } from './external-event-mother.js';
+import { mock } from 'jest-mock-extended';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
 
 describe('eventsAggregator', () => {
+  let logger: Logger;
+
+  beforeEach(() => {
+    logger = mock<Logger>();
+  });
+
   it('should aggregate events from multiple providers', async () => {
     const provider1: EventProvider = {
       fetchEvents: async () => [
@@ -27,7 +35,10 @@ describe('eventsAggregator', () => {
       ]
     };
 
-    const aggregator = eventsAggregatorBuilder([provider1, provider2]);
+    const aggregator = eventsAggregatorBuilder({
+      providers: [provider1, provider2],
+      logger
+    });
 
     const result = await aggregator.getEvents();
 
@@ -42,7 +53,7 @@ describe('eventsAggregator', () => {
   });
 
   it('should return empty array when no providers', async () => {
-    const aggregator = eventsAggregatorBuilder([]);
+    const aggregator = eventsAggregatorBuilder({ providers: [], logger });
 
     const result = await aggregator.getEvents();
 

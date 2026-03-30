@@ -1,5 +1,6 @@
 import { Nullable } from '@shared/utils/nullable.js';
 import { isNil } from '@shared/utils/type-checkers.js';
+import { logger } from '../logger/index.js';
 
 export interface SchedulerOptions {
   intervalMs: number;
@@ -24,7 +25,7 @@ export function schedulerBuilder(options: SchedulerOptions) {
         try {
           await options.task();
         } catch (error) {
-          console.error('Scheduled task failed', error);
+          logger.error('Scheduled task failed', { error });
         } finally {
           running = false;
         }

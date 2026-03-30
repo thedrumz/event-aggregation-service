@@ -3,17 +3,20 @@ import { UseCase } from '@modules/shared/application/use-case.js';
 import { EventRepository } from '@modules/events/domain/event-repository.js';
 import { EventsAggregator } from './events-aggregator.js';
 import { EventMapper } from './event-mapper.js';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
 
 export type IngestEventsUseCase = UseCase<void, void>;
 
 export function ingestEventsBuilder({
   aggregator,
   mapper,
-  eventRepository
+  eventRepository,
+  logger
 }: {
   aggregator: EventsAggregator;
   mapper: EventMapper;
   eventRepository: EventRepository;
+  logger: Logger;
 }): IngestEventsUseCase {
   return async function ingestEventsUseCase(): Promise<void> {
     const externalEvents = await aggregator.getEvents();
@@ -24,11 +27,10 @@ export function ingestEventsBuilder({
       try {
         events.push(mapper.fromDTO(externalEvent));
       } catch (error: unknown) {
-        console.error(
-          'Event skipped on mapping: ',
-          JSON.stringify(externalEvent, null, 2),
-          error instanceof Error ? error.message : String(error)
-        );
+        logger.error('Event skipped on mapping: ', {
+          externalEvent,
+          error: error instanceof Error ? error.message : String(error)
+        });
       }
     });
 

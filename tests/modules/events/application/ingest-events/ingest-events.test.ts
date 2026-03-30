@@ -12,11 +12,13 @@ import { EventRepository } from '@modules/events/domain/event-repository.js';
 import { ExternalEvent } from '@modules/events/application/ingest-events/external-event.js';
 import { mock, MockProxy } from 'jest-mock-extended';
 import { when } from 'jest-when';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
 
 describe('ingestEvents', () => {
   let aggregator: MockProxy<EventsAggregator>;
   let mapper: EventMapper;
   let eventRepository: MockProxy<EventRepository>;
+  let logger: Logger;
   let ingestEvents: IngestEventsUseCase;
 
   beforeEach(() => {
@@ -26,11 +28,13 @@ describe('ingestEvents', () => {
 
     aggregator = mock<EventsAggregator>();
     eventRepository = mock<EventRepository>();
+    logger = mock<Logger>();
 
     ingestEvents = ingestEventsBuilder({
       aggregator,
       mapper,
-      eventRepository
+      eventRepository,
+      logger
     });
   });
 

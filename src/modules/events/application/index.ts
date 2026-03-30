@@ -5,11 +5,16 @@ import { catalogEventsProvider } from '../infrastructure/providers/catalog/index
 import { eventMapperBuilder } from './ingest-events/event-mapper.js';
 import { eventRepository } from '../infrastructure/postgres-event-repository/index.js';
 import { findEventsBuilder } from './find-events/find-events.js';
+import { logger } from '@shared/infrastructure/logger/index.js';
 
 export const ingestEvents = ingestEventsBuilder({
-  aggregator: eventsAggregatorBuilder([catalogEventsProvider]),
+  aggregator: eventsAggregatorBuilder({
+    providers: [catalogEventsProvider],
+    logger: logger
+  }),
   mapper: eventMapperBuilder(uuidGenerator()),
-  eventRepository
+  eventRepository,
+  logger
 });
 
 export const findEvents = findEventsBuilder({

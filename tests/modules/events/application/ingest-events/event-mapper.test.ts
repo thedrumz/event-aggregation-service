@@ -1,6 +1,14 @@
 import { eventMapperBuilder } from '@modules/events/application/ingest-events/event-mapper.js';
 import { externalEventMother } from './external-event-mother.js';
 
+jest.mock('@shared/infrastructure/logger/index.js', () => ({
+  logger: {
+    info: () => {},
+    warn: () => {},
+    error: () => {}
+  }
+}));
+
 describe('eventMapper', () => {
   it('should map external event to domain event', () => {
     const mapper = eventMapperBuilder({

@@ -3,6 +3,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { ExternalEvent } from '@modules/events/application/ingest-events/external-event.js';
 import { fromDTO, CatalogEventDTO } from './catalog-event-mapper.js';
 import { HttpClient } from '@shared/infrastructure/http/http-client.js';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
 
 export interface CatalogConfig {
   baseUrl: string;
@@ -11,7 +12,13 @@ export interface CatalogConfig {
 
 export const PROVIDER_NAME = 'catalog';
 
-export function catalogEventsProviderBuilder(config: CatalogConfig): EventProvider {
+export function catalogEventsProviderBuilder({
+  config,
+  logger
+}: {
+  config: CatalogConfig;
+  logger: Logger;
+}): EventProvider {
   async function fetchEventsXml(): Promise<string> {
     const response = await config.httpClient(`${config.baseUrl}/events`);
     return response.text();
@@ -32,7 +39,7 @@ export function catalogEventsProviderBuilder(config: CatalogConfig): EventProvid
 
       const data = await parseXml(response);
 
-      return fromDTO(data);
+      return fromDTO(data, logger);
     }
   };
 }

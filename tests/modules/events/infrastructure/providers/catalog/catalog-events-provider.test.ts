@@ -1,8 +1,15 @@
-import { catalogEventsProviderBuilder } from '@modules/events/infrastructure/providers/catalog/catalog-events-provider.js';
+import { mock } from 'jest-mock-extended';
 import { HttpClient } from '@shared/infrastructure/http/http-client.js';
+import { Logger } from '@shared/infrastructure/logger/logger.js';
+import { catalogEventsProviderBuilder } from '@modules/events/infrastructure/providers/catalog/catalog-events-provider.js';
 
 describe('catalogEventsProvider', () => {
   const baseUrl = 'https://catalog.example';
+  let logger: Logger;
+
+  beforeEach(() => {
+    logger = mock<Logger>();
+  });
 
   it('maps events from xml response', async () => {
     const xmlResponse = `
@@ -35,8 +42,8 @@ describe('catalogEventsProvider', () => {
     });
 
     const provider = catalogEventsProviderBuilder({
-      baseUrl,
-      httpClient
+      config: { baseUrl, httpClient },
+      logger
     });
 
     const result = await provider.fetchEvents();
@@ -91,8 +98,11 @@ describe('catalogEventsProvider', () => {
     });
 
     const provider = catalogEventsProviderBuilder({
-      baseUrl,
-      httpClient
+      config: {
+        baseUrl,
+        httpClient
+      },
+      logger
     });
 
     const result = await provider.fetchEvents();
@@ -131,8 +141,8 @@ describe('catalogEventsProvider', () => {
     });
 
     const provider = catalogEventsProviderBuilder({
-      baseUrl,
-      httpClient
+      config: { baseUrl, httpClient },
+      logger
     });
 
     const result = await provider.fetchEvents();
