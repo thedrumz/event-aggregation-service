@@ -12,10 +12,7 @@ export function eventsAggregatorBuilder(providers: EventProvider[]) {
         providers.map(async (provider) => {
           const events = await provider.fetchEvents();
 
-          return events.map((event) => ({
-            ...event,
-            provider: provider.name
-          }));
+          return events;
         })
       );
 

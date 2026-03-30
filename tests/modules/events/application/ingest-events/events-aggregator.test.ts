@@ -5,20 +5,23 @@ import { externalEventMother } from './external-event-mother.js';
 describe('eventsAggregator', () => {
   it('should aggregate events from multiple providers', async () => {
     const provider1: EventProvider = {
-      name: 'provider1',
       fetchEvents: async () => [
-        externalEventMother.withoutPrice({ externalId: '1' })
+        externalEventMother.withoutPrice({
+          provider: 'provider1',
+          externalId: '1'
+        })
       ]
     };
 
     const provider2: EventProvider = {
-      name: 'provider2',
       fetchEvents: async () => [
         externalEventMother.with({
+          provider: 'provider2',
           externalId: '1',
           price: { min: 10, max: 20 }
         }),
         externalEventMother.withoutPrice({
+          provider: 'provider2',
           externalId: '2'
         })
       ]
