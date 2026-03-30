@@ -18,8 +18,8 @@ export function createSearchParams({
     return {};
   }
 
-  assertValidStartAt(startsAt);
-  assertValidEndAt(endsAt);
+  assertValidStartsAt(startsAt);
+  assertValidEndsAt(endsAt);
   assertValidTimeRange(startsAt, endsAt);
 
   return {
@@ -28,20 +28,20 @@ export function createSearchParams({
   };
 }
 
-function assertValidStartAt(startAt?: Date): void {
-  if (!isNil(startAt) && !isDate(startAt)) {
-    throw new FieldValidationError('Start at is not a valid date');
+function assertValidStartsAt(startsAt?: Date): void {
+  if (!isNil(startsAt) && !isDate(startsAt)) {
+    throw new FieldValidationError('Starts at is not a valid date');
   }
 }
 
-function assertValidEndAt(endAt?: Date): void {
-  if (!isNil(endAt) && !isDate(endAt)) {
-    throw new FieldValidationError('End at is not a valid date');
+function assertValidEndsAt(endsAt?: Date): void {
+  if (!isNil(endsAt) && !isDate(endsAt)) {
+    throw new FieldValidationError('Ends at is not a valid date');
   }
 }
 
-function assertValidTimeRange(startAt?: Date, endAt?: Date): void {
-  if (!isNil(endAt) && !isNil(startAt) && isBefore(endAt, startAt)) {
-    throw new FieldValidationError('End at must be after start at');
+function assertValidTimeRange(startsAt?: Date, endsAt?: Date): void {
+  if (!isNil(endsAt) && !isNil(startsAt) && isBefore(endsAt, startsAt)) {
+    throw new FieldValidationError('Ends at must be after starts at');
   }
 }

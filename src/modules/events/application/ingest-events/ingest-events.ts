@@ -9,11 +9,11 @@ export type IngestEventsUseCase = UseCase<void, void>;
 export function ingestEventsBuilder({
   aggregator,
   mapper,
-  repository
+  eventRepository
 }: {
   aggregator: EventsAggregator;
   mapper: EventMapper;
-  repository: EventRepository;
+  eventRepository: EventRepository;
 }): IngestEventsUseCase {
   return async function ingestEventsUseCase(): Promise<void> {
     const externalEvents = await aggregator.getEvents();
@@ -32,6 +32,6 @@ export function ingestEventsBuilder({
       }
     });
 
-    await repository.save(events);
+    await eventRepository.save(events);
   };
 }

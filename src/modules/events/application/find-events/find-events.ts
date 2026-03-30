@@ -11,13 +11,13 @@ export interface FindEventsRequest {
 export type FindEventsUseCase = UseCase<FindEventsRequest, Event[]>;
 
 export function findEventsBuilder({
-  repository
+  eventRepository
 }: {
-  repository: EventRepository;
+  eventRepository: EventRepository;
 }): FindEventsUseCase {
   return async function findEventsUseCase(
     request: FindEventsRequest
   ): Promise<Event[]> {
-    return repository.findAll(createSearchParams(request));
+    return eventRepository.findAll(createSearchParams(request));
   };
 }

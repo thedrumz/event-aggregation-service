@@ -13,7 +13,8 @@
       "@shared/*": ["src/shared/*"],
       "@api/*": ["src/apps/api/*"],
       "@modules/*": ["src/modules/*"],
-      "@modules/shared/*": ["src/modules/shared/*"]
+      "@modules/shared/*": ["src/modules/shared/*"],
+      "@custom-types/*": ["src/types/*"]
     }
   }
 }

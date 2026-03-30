@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS public.events (
   max_price INT NULL,
   UNIQUE (provider, external_id)
 );
+CREATE INDEX IF NOT EXISTS idx_events_start_at ON public.events (start_at);

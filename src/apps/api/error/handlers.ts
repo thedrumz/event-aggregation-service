@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
 import { error as apiError } from '../response/api-response.js';
 import {
   BadRequest,
@@ -14,6 +15,27 @@ export function notFoundHandler(
   next: NextFunction
 ): void {
   next(NotFound(`Cannot ${req.method} ${req.path}`));
+}
+
+export function zodErrorHandler(
+  err: unknown,
+  _req: Request,
+  _res: Response,
+  next: NextFunction
+): void {
+  if (err instanceof ZodError) {
+    const firstIssue = err.issues[0];
+    const field = String(firstIssue.path.join('.'));
+
+    next(
+      BadRequest(
+        `${field}: ${firstIssue.message.replace('Invalid input: ', '')}`
+      )
+    );
+    return;
+  }
+
+  next(err);
 }
 
 export function serverErrorHandler(
