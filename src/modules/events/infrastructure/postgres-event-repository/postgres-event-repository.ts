@@ -4,6 +4,7 @@ import { DbClient } from '@shared/infrastructure/db/db-client.js';
 import { EventDTO, fromDTO } from './dto.js';
 import { isNil } from '@shared/utils/type-checkers.js';
 import { Nullable } from '@shared/utils/nullable.js';
+import { SearchParams } from '@modules/events/domain/search-params/search-params.js';
 
 export function postgresEventRepositoryBuilder(
   client: DbClient
@@ -72,6 +73,24 @@ export function postgresEventRepositoryBuilder(
       }
 
       return fromDTO(event);
+    },
+
+    async findAll(params: SearchParams): Promise<Event[]> {
+      const { startsAt, endsAt } = params;
+
+      const rows = await client.query<EventDTO>({
+        sql: `
+          SELECT * FROM events
+          WHERE
+            ($1::timestamptz IS NULL OR start_at >= $1)
+          AND
+            ($2::timestamptz IS NULL OR start_at <= $2)
+          ORDER BY start_at ASC
+        `,
+        values: [startsAt ?? null, endsAt ?? null]
+      });
+
+      return rows.map(fromDTO);
     }
   };
 }
