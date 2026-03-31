@@ -19,17 +19,17 @@ export function catalogEventsProviderBuilder({
   config: CatalogConfig;
   logger: Logger;
 }): EventProvider {
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: ''
+  });
+
   async function fetchEventsXml(): Promise<string> {
     const response = await config.httpClient(`${config.baseUrl}/events`);
     return response.text();
   }
 
-  async function parseXml(xml: string): Promise<CatalogEventDTO> {
-    const parser = new XMLParser({
-      ignoreAttributes: false,
-      attributeNamePrefix: ''
-    });
-
+  function parseXml(xml: string): CatalogEventDTO {
     return parser.parse(xml);
   }
 
@@ -37,7 +37,7 @@ export function catalogEventsProviderBuilder({
     async fetchEvents(): Promise<ExternalEvent[]> {
       const response = await fetchEventsXml();
 
-      const data = await parseXml(response);
+      const data = parseXml(response);
 
       return fromDTO(data, logger);
     }
