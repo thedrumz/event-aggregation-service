@@ -59,4 +59,33 @@ describe('eventsAggregator', () => {
 
     expect(result).toEqual([]);
   });
+
+  it('should keep events from successful providers when another fails', async () => {
+    const provider1: EventProvider = {
+      fetchEvents: async () => [
+        externalEventMother.withoutPrice({
+          provider: 'provider1',
+          externalId: '1'
+        })
+      ]
+    };
+
+    const provider2: EventProvider = {
+      fetchEvents: async () => {
+        throw new Error('provider down');
+      }
+    };
+
+    const aggregator = eventsAggregatorBuilder({
+      providers: [provider1, provider2],
+      logger
+    });
+
+    const result = await aggregator.getEvents();
+
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual(
+      expect.objectContaining({ externalId: '1', provider: 'provider1' })
+    );
+  });
 });
