@@ -19,12 +19,16 @@ describe('findEvents', () => {
 
   const events = [
     eventMother.with({
-      startsAt: new Date('2024-01-01'),
-      endsAt: new Date('2024-01-02')
+      time: {
+        startAt: new Date('2024-01-01'),
+        endAt: new Date('2024-01-02')
+      }
     }),
     eventMother.with({
-      startsAt: new Date('2024-01-01'),
-      endsAt: new Date('2024-01-03')
+      time: {
+        startAt: new Date('2024-01-01'),
+        endAt: new Date('2024-01-03')
+      }
     })
   ];
 
