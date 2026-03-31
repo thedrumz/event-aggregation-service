@@ -5,8 +5,8 @@ CREATE TABLE IF NOT EXISTS public.events (
   title TEXT NOT NULL,
   start_at TIMESTAMP NOT NULL,
   end_at TIMESTAMP NULL,
-  min_price INT NULL,
-  max_price INT NULL,
+  min_price NUMERIC(10,2) NULL,
+  max_price NUMERIC(10,2) NULL,
   UNIQUE (provider, external_id)
 );
 CREATE INDEX IF NOT EXISTS idx_events_start_at ON public.events (start_at);

@@ -5,6 +5,7 @@ import { createEventSource } from '@modules/events/domain/event/event-source.js'
 import { createEventTitle } from '@modules/events/domain/event/event-title.js';
 import { createEventTime } from '@modules/events/domain/event/event-time.js';
 import { createPriceRange } from '@modules/events/domain/event/event-price.js';
+import { isNil } from '@shared/utils/type-checkers.js';
 
 export interface EventDTO {
   id: string;
@@ -13,8 +14,8 @@ export interface EventDTO {
   title: string;
   start_at: Date;
   end_at: Nullable<Date>;
-  min_price: Nullable<number>;
-  max_price: Nullable<number>;
+  min_price: Nullable<string>;
+  max_price: Nullable<string>;
 }
 
 export function fromDTO(dto: EventDTO): Event {
@@ -30,8 +31,8 @@ export function fromDTO(dto: EventDTO): Event {
       endAt: dto.end_at
     }),
     price: createPriceRange({
-      min: dto.min_price,
-      max: dto.max_price
+      min: isNil(dto.min_price) ? null : Number(dto.min_price),
+      max: isNil(dto.max_price) ? null : Number(dto.max_price)
     })
   };
 }
