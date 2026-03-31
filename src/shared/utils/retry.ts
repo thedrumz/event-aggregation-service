@@ -22,7 +22,7 @@ export async function retry<T>(
         throw error;
       }
 
-      const delay = delayMs * attempt + Math.random() * 50;
+      const delay = delayMs * 2 ** (attempt - 1) + Math.random() * 50;
 
       await wait(delay);
 

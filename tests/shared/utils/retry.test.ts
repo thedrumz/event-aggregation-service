@@ -67,4 +67,24 @@ describe('retry', () => {
 
     expect(wait).toHaveBeenCalledTimes(1);
   });
+
+  it('uses exponential backoff between retries', async () => {
+    const randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0);
+
+    try {
+      const fn = jest
+        .fn()
+        .mockRejectedValueOnce(new Error('a'))
+        .mockRejectedValueOnce(new Error('b'))
+        .mockResolvedValue('ok');
+
+      await retry(fn, { maxAttempts: 4, delayMs: 100 });
+
+      expect(wait).toHaveBeenNthCalledWith(1, 100);
+      expect(wait).toHaveBeenNthCalledWith(2, 200);
+      expect(wait).toHaveBeenCalledTimes(2);
+    } finally {
+      randomSpy.mockRestore();
+    }
+  });
 });
