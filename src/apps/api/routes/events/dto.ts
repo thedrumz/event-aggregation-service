@@ -6,7 +6,7 @@ export interface EventDTO {
   id: string;
   title: string;
   start_date: string;
-  start_time: string;
+  start_time: Nullable<string>;
   end_date: Nullable<string>;
   end_time: Nullable<string>;
   min_price: Nullable<number>;

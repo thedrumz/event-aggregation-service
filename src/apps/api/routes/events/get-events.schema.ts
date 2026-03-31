@@ -20,8 +20,12 @@ const eventResponseSchema = z.object({
   max_price: z.number().nullable()
 });
 
+const eventListSchema = z.object({
+  events: z.array(eventResponseSchema)
+});
+
 export const getEventsResponseSchema = z.object({
-  data: z.array(eventResponseSchema),
+  data: eventListSchema,
   error: z.null()
 });
 

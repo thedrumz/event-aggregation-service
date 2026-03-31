@@ -54,7 +54,7 @@ describe('GET /search', () => {
     expect(response.status).toBe(StatusCodes.OK);
 
     const parsed = getEventsResponseSchema.parse(response.body);
-    expect(parsed.data).toHaveLength(3);
+    expect(parsed.data.events).toHaveLength(3);
   });
 
   it('returns 200 and events filtered by date range', async () => {
@@ -66,7 +66,7 @@ describe('GET /search', () => {
     expect(response.status).toBe(StatusCodes.OK);
 
     const parsed = getEventsResponseSchema.parse(response.body);
-    expect(parsed.data).toHaveLength(2);
+    expect(parsed.data.events).toHaveLength(2);
   });
 
   it('returns 400 when invalid params', async () => {
