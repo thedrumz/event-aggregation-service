@@ -25,6 +25,7 @@
   "license": "ISC",
   "packageManager": "pnpm@9.15.5",
   "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
     "@commitlint/cli": "^20.4.3",
@@ -53,7 +54,6 @@
     "typescript-eslint": "^8.56.1"
   },
   "dependencies": {
-    "@faker-js/faker": "^10.4.0",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "fast-xml-parser": "^5.5.9",

@@ -15,10 +15,7 @@ const envSchema = z.object({
 
   CATALOG_API_URL: z.string().min(1),
 
-  INGEST_EVENTS_JOB_INTERVAL_MS: z.preprocess(
-    (val) => (val === '' || val === undefined ? 10_000 : Number(val)),
-    z.number().int().positive()
-  )
+  INGEST_EVENTS_JOB_INTERVAL_MS: z.coerce.number().int().positive()
 });
 
 export const env = envSchema.parse({
