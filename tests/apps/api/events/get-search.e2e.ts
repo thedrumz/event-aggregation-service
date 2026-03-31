@@ -40,8 +40,8 @@ describe('GET /search', () => {
     })
   ];
 
-  beforeAll(() => {
-    server.start();
+  beforeAll(async () => {
+    await server.start();
     request = supertest(`http://localhost:${port}`);
   });
 

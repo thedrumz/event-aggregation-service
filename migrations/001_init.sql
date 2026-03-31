@@ -3,8 +3,8 @@ CREATE TABLE IF NOT EXISTS public.events (
   provider TEXT NOT NULL,
   external_id TEXT NOT NULL,
   title TEXT NOT NULL,
-  start_at TIMESTAMP NOT NULL,
-  end_at TIMESTAMP NULL,
+  start_at TIMESTAMPTZ NOT NULL,
+  end_at TIMESTAMPTZ NULL,
   min_price NUMERIC(10,2) NULL,
   max_price NUMERIC(10,2) NULL,
   UNIQUE (provider, external_id)

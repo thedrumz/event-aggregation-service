@@ -31,30 +31,6 @@ export function BadRequest(message: string): HttpError {
   };
 }
 
-export function Unauthorized(message: string): HttpError {
-  return {
-    code: 'UNAUTHORIZED',
-    statusCode: StatusCodes.UNAUTHORIZED,
-    message
-  };
-}
-
-export function Forbidden(message: string): HttpError {
-  return {
-    code: 'FORBIDDEN',
-    statusCode: StatusCodes.FORBIDDEN,
-    message
-  };
-}
-
-export function Conflict(message: string): HttpError {
-  return {
-    code: 'CONFLICT',
-    statusCode: StatusCodes.CONFLICT,
-    message
-  };
-}
-
 export function InternalServerError(): HttpError {
   return {
     code: 'INTERNAL_SERVER_ERROR',

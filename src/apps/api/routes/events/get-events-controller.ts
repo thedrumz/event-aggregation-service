@@ -25,7 +25,7 @@ export function getEventsControllerBuilder({
         endsAt: req.query.ends_at
       });
 
-      res.send(success({ events: events.map(toDTO) }));
+      res.json(success({ events: events.map(toDTO) }));
     } catch (error) {
       if (error instanceof FieldValidationError) {
         next(BadRequest(error.message));
