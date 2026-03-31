@@ -22,13 +22,20 @@ describe('GET /search', () => {
     }),
     eventMother.with({
       time: {
-        startAt: new Date('2026-01-02T12:00:00Z')
+        startAt: new Date('2026-01-02T12:00:00Z'),
+        endAt: null
       }
     }),
     eventMother.with({
       time: {
         startAt: new Date('2026-01-02T13:00:00Z'),
         endAt: new Date('2026-01-03T11:00:00Z')
+      }
+    }),
+    eventMother.with({
+      time: {
+        startAt: new Date('2026-01-03T10:00:00Z'),
+        endAt: new Date('2026-01-03T12:00:00Z')
       }
     })
   ];
@@ -54,7 +61,7 @@ describe('GET /search', () => {
     expect(response.status).toBe(StatusCodes.OK);
 
     const parsed = getEventsResponseSchema.parse(response.body);
-    expect(parsed.data.events).toHaveLength(3);
+    expect(parsed.data.events).toHaveLength(4);
   });
 
   it('returns 200 and events filtered by date range', async () => {

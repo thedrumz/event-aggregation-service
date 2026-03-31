@@ -19,10 +19,10 @@ unit-test: env
 	$(DOCKER_RUN) pnpm run test:unit
 
 integration-test: env
-	$(COMPOSE) run --rm -e FORCE_COLOR=1 app pnpm run test:integration
+	$(COMPOSE) run --rm --build -e FORCE_COLOR=1 app pnpm run test:integration
 
 e2e-test: env
-	$(COMPOSE) run --rm -e FORCE_COLOR=1 app pnpm run test:e2e
+	$(COMPOSE) run --rm --build -e FORCE_COLOR=1 app pnpm run test:e2e
 
 db-reset: env
 	$(COMPOSE) down -v

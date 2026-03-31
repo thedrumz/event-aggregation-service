@@ -12,13 +12,20 @@ describe('postgresEventRepository', () => {
     }),
     eventMother.with({
       time: {
-        startAt: new Date('2026-01-02T12:00:00Z')
+        startAt: new Date('2026-01-02T12:00:00Z'),
+        endAt: null
       }
     }),
     eventMother.with({
       time: {
         startAt: new Date('2026-01-02T13:00:00Z'),
         endAt: new Date('2026-01-03T11:00:00Z')
+      }
+    }),
+    eventMother.with({
+      time: {
+        startAt: new Date('2026-01-03T10:00:00Z'),
+        endAt: new Date('2026-01-03T12:00:00Z')
       }
     })
   ];
@@ -74,10 +81,11 @@ describe('postgresEventRepository', () => {
   it('returns all events when no filters are provided', async () => {
     const result = await eventRepository.findAll({});
 
-    expect(result.length).toBe(3);
+    expect(result.length).toBe(4);
     expect(result[0].id).toBe(events[0].id);
     expect(result[1].id).toBe(events[1].id);
     expect(result[2].id).toBe(events[2].id);
+    expect(result[3].id).toBe(events[3].id);
   });
 
   it('filters events by date range', async () => {
