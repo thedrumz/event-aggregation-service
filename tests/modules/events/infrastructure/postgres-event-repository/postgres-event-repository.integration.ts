@@ -98,4 +98,32 @@ describe('postgresEventRepository', () => {
     expect(result[0].id).toBe(events[1].id);
     expect(result[1].id).toBe(events[2].id);
   });
+
+  it('filters events by startsAt only', async () => {
+    const result = await eventRepository.findAll({
+      startsAt: new Date('2026-01-02T12:00:00Z')
+    });
+
+    expect(result.length).toBe(3);
+    expect(result[0].id).toBe(events[1].id);
+    expect(result[1].id).toBe(events[2].id);
+    expect(result[2].id).toBe(events[3].id);
+  });
+
+  it('filters events by endsAt only', async () => {
+    const result = await eventRepository.findAll({
+      endsAt: new Date('2026-01-02T00:00:00Z')
+    });
+
+    expect(result.length).toBe(1);
+    expect(result[0].id).toBe(events[0].id);
+  });
+
+  it('excludes events with null endAt when start is after endsAt', async () => {
+    const result = await eventRepository.findAll({
+      endsAt: new Date('2026-01-01T00:00:00Z')
+    });
+
+    expect(result.length).toBe(0);
+  });
 });

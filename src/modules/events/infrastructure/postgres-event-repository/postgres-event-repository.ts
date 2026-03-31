@@ -46,7 +46,7 @@ export function postgresEventRepositoryBuilder(
           WHERE
             ($1::timestamptz IS NULL OR start_at >= $1)
           AND
-            ($2::timestamptz IS NULL OR end_at IS NULL OR end_at <= $2)
+            ($2::timestamptz IS NULL OR COALESCE(end_at, start_at) <= $2)
           ORDER BY start_at ASC
         `,
         values: [startsAt ?? null, endsAt ?? null]
