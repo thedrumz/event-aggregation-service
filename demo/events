@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<planList>
+  <output>
+    <base_plan base_plan_id="studio" sell_mode="online" title="Live Room Sessions">
+      <plan plan_id="matinee" plan_start_date="2027-05-08T16:00:00Z" plan_end_date="2027-05-08T17:30:00Z">
+        <zone price="18.00" />
+        <zone price="26.50" />
+      </plan>
+      <plan plan_id="evening" plan_start_date="2027-05-08T20:00:00Z" plan_end_date="2027-05-08T21:30:00Z">
+        <zone price="32.00" />
+      </plan>
+    </base_plan>
+    <base_plan base_plan_id="gallery" sell_mode="online" title="Sound in Motion">
+      <plan plan_id="opening" plan_start_date="2027-05-09T10:00:00Z">
+        <zone price="12.00" />
+      </plan>
+    </base_plan>
+  </output>
+</planList>

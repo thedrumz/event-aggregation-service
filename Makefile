@@ -18,11 +18,13 @@ lint: env
 unit-test: env
 	$(DOCKER_RUN) pnpm run test:unit
 
+TEST_COMPOSE=DB_PORT=55432 CATALOG_PORT=58090 DB_DATABASE=events_test $(COMPOSE) -p event-aggregation-tests
+
 integration-test: env
-	$(COMPOSE) run --rm --build -e FORCE_COLOR=1 app pnpm run test:integration
+	$(TEST_COMPOSE) run --rm --build -e DB_DATABASE=events_test -e FORCE_COLOR=1 app pnpm run test:integration
 
 e2e-test: env
-	$(COMPOSE) run --rm --build -e FORCE_COLOR=1 app pnpm run test:e2e
+	$(TEST_COMPOSE) run --rm --build -e DB_DATABASE=events_test -e FORCE_COLOR=1 app pnpm run test:e2e
 
 db-reset: env
 	$(COMPOSE) down -v

@@ -30,6 +30,7 @@ module.exports = {
     {
       displayName: 'integration',
       ...shared,
+      setupFiles: [...shared.setupFiles, '<rootDir>/tests/check-db.cjs'],
       testMatch: ['**/*.integration.ts'],
       testTimeout: 30_000,
       collectCoverageFrom: []
@@ -37,6 +38,7 @@ module.exports = {
     {
       displayName: 'e2e',
       ...shared,
+      setupFiles: [...shared.setupFiles, '<rootDir>/tests/check-db.cjs'],
       testMatch: ['**/*.e2e.ts'],
       testTimeout: 30_000,
       collectCoverageFrom: []

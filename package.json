@@ -1,7 +1,7 @@
 {
   "name": "event-aggregation-service",
   "version": "1.0.0",
-  "description": "",
+  "description": "Event search API backed by a periodically synchronized XML catalog and PostgreSQL",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
